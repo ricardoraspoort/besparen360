@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet vergelijken | Besparen360</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#183329}
+header{background:#087b50;color:white;padding:22px 7%}
+header h1{margin:0;font-size:27px}
+header p{margin:6px 0 0}
+main{max-width:1000px;margin:35px auto;padding:0 18px}
+.hero{background:#fff;padding:30px;border-radius:18px;box-shadow:0 5px 25px #173c2810}
+h2{margin-top:0}
+form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;align-items:end}
+label{display:block;font-weight:bold;margin-bottom:7px}
+input,select{width:100%;padding:13px;border:1px solid #ccd8d1;border-radius:9px;font-size:16px}
+button{background:#087b50;color:white;border:0;border-radius:9px;padding:14px 20px;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#06613f}
+.notice{font-size:13px;color:#68776f;margin-top:18px;line-height:1.5}
+.results{margin-top:28px;display:grid;gap:14px}
+.offer{background:white;border:1px solid #e1e9e4;border-radius:14px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.offer h3{margin:0 0 8px}
+.price{font-size:25px;font-weight:bold;color:#087b50}
+.small{font-size:13px;color:#68776f;margin-top:6px}
+.tag{display:inline-block;background:#e4f5eb;color:#087b50;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+footer{text-align:center;color:#718078;padding:30px;font-size:13px}
+@media(max-width:650px){form{grid-template-columns:1fr}.offer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<h1>Besparen360</h1>
+<p>Slim besparen begint hier</p>
+</header>
+<main>
+<section class="hero">
+<h2>Vergelijk internet voor thuis</h2>
+<p>Ontdek welk internetabonnement bij jouw wensen past.</p>
+<form id="compareForm">
+<div>
+<label for="postcode">Postcode</label>
+<input id="postcode" placeholder="Bijv. 1971 AB" required>
+</div>
+<div>
+<label for="number">Huisnummer</label>
+<input id="number" placeholder="Bijv. 25" required>
+</div>
+<div>
+<label for="speed">Snelheid</label>
+<select id="speed">
+<option value="100">100 Mbit/s</option>
+<option value="300">300 Mbit/s</option>
+<option value="1000">1000 Mbit/s</option>
+<option value="any">Maakt niet uit</option>
+</select>
+</div>
+<button type="submit">Vergelijk internet</button>
+</form>
+<p class="notice">Let op: dit is een demonstratie. De getoonde aanbiedingen en prijzen zijn fictieve voorbeeldgegevens en geen actuele aanbiedingen. Beschikbaarheid op jouw adres is nog niet gecontroleerd.</p>
+</section>
+<section id="results" class="results" aria-live="polite"></section>
+</main>
+<footer>© 2026 Besparen360 – Slim besparen begint hier</footer>
+<script>
+const offers=[
+{name:"Provider A",speed:100,price:35.00,kind:"Glasvezel",term:"12 maanden"},
+{name:"Provider B",speed:300,price:42.50,kind:"Kabel",term:"24 maanden"},
+{name:"Provider C",speed:1000,price:55.00,kind:"Glasvezel",term:"12 maanden"}
+];
+document.getElementById("compareForm").addEventListener("submit",function(e){
+e.preventDefault();
+const postcode=document.getElementById("postcode").value.trim();
+const number=document.getElementById("number").value.trim();
+const speed=document.getElementById("speed").value;
+if(!postcode||!number)return;
+let list=offers.filter(o=>speed==="any"||o.speed>=Number(speed));
+list.sort((a,b)=>a.price-b.price);
+const results=document.getElementById("results");
+results.innerHTML="<h2>Voorbeeldresultaten</h2><p>Ingevuld adres: "+postcode.toUpperCase()+" "+number+"</p>";
+if(!list.length){results.innerHTML+="<p>Geen voorbeeldabonnementen gevonden.</p>";return;}
+list.forEach(o=>{
+const card=document.createElement("article");
+card.className="offer";
+const info=document.createElement("div");
+const title=document.createElement("h3");
+title.textContent=o.name;
+const details=document.createElement("p");
+details.textContent=o.speed+" Mbit/s · "+o.kind+" · Contract: "+o.term;
+const tag=document.createElement("span");
+tag.className="tag";
+tag.textContent="Fictief voorbeeld";
+info.append(title,details,tag);
+const cost=document.createElement("div");
+const price=document.createElement("div");
+price.className="price";
+price.textContent="€ "+o.price.toFixed(2).replace(".",",")+" / maand";
+const small=document.createElement("div");
+small.className="small";
+small.textContent="Voorbeeldprijs, niet actueel";
+cost.append(price,small);
+card.append(info,cost);
+results.append(card);
+});
+});
+</script>
+</body>
+</html>
